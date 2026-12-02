@@ -1,0 +1,117 @@
+<!-- brugt https://leafletjs.com/ til mappet aner ikke om vi må men synes det var en god og nem måde at få det gjort -->
+
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>Find BMO</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <style>
+        #kort { height: 500px; width: 50%; border-radius: 12px; }
+    </style>
+</head>
+<body>
+<h1>Her kan du få BMO</h1>
+<div id="kort"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Kortet starter centreret over Danmark
+    const kort = L.map('kort').setView([55.6761, 12.5683], 9);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(kort);
+
+    // Her tilføjer I jeres steder (har brugt AI til at finde addresserne og navnene på stederne)
+    const steder = [
+        // EK
+        { navn: "EK Caféen", adresse: "Guldbergsgade 29N, København N", lat: 55.6915, lng: 12.5550 },
+
+        // København K
+        { navn: "Lagkagehuset", adresse: "Frederiksberggade 23, København K", lat: 55.6768, lng: 12.5704 },
+        { navn: "Lagkagehuset", adresse: "Torvegade 45, København K", lat: 55.6725, lng: 12.5915 },
+        { navn: "Lagkagehuset", adresse: "Ny Østergade 12, København K", lat: 55.6811, lng: 12.5831 },
+        { navn: "Lagkagehuset", adresse: "Bernstorffsgade 16, København V", lat: 55.6730, lng: 12.5657 },
+
+        // Nørrebro & Østerbro
+        { navn: "Rondo", adresse: "Sjællandsgade 7, København N", lat: 55.6932, lng: 12.5522 },
+        { navn: "Brødkunsten", adresse: "Jagtvej 94, København N", lat: 55.6977, lng: 12.5530 },
+        { navn: "Hart Bageri", adresse: "Ravnsborggade 1, København N", lat: 55.6879, lng: 12.5610 },
+        { navn: "Meyers Bageri", adresse: "Jægersborggade 9, København N", lat: 55.6919, lng: 12.5450 },
+        { navn: "Meyers Bageri", adresse: "Classensgade 33, København Ø", lat: 55.6977, lng: 12.5853 },
+
+        // Amager
+        { navn: "Meyers Bageri", adresse: "Amagerbrogade 48, København S", lat: 55.6632, lng: 12.6015 },
+
+        // Frederiksberg
+        { navn: "Daniali & Schiøtz Bageri", adresse: "Falkoner Allé 36, Frederiksberg", lat: 55.6820, lng: 12.5350 },
+        { navn: "BUKA Bakery", adresse: "Falkoner Allé 26B, Frederiksberg", lat: 55.6811, lng: 12.5344 },
+        { navn: "Hart Bageri", adresse: "Gl. Kongevej 109, Frederiksberg", lat: 55.6754, lng: 12.5455 },
+        { navn: "Ard Bakery", adresse: "Peter Bangs Vej 95, Frederiksberg", lat: 55.6785, lng: 12.5017 },
+
+        // Vesterbro & Valby
+        { navn: "Københavns Bageri", adresse: "Flaskehalsen 22, København V", lat: 55.6647, lng: 12.5354 },
+        { navn: "Lagkagehuset", adresse: "Valby Langgade 65, Valby", lat: 55.6662, lng: 12.5146 },
+        { navn: "Bagerdygtigt", adresse: "Valby Langgade 185, Valby", lat: 55.6692, lng: 12.4927 },
+
+        // Lyngby
+        { navn: "Enlil Bageri", adresse: "Ulrikkenborg Plads 10D, Lyngby", lat: 55.7676, lng: 12.5015 },
+        { navn: "Den Helt Rigtige Bager", adresse: "Gammel Bagsværdvej 64, Lyngby", lat: 55.7659, lng: 12.4879 },
+        { navn: "Daggry Kaffe", adresse: "Lyngby Hovedgade 66A, Lyngby", lat: 55.7705, lng: 12.5033 },
+
+        // Ballerup
+        { navn: "Farumhus", adresse: "Centrumgaden 3, Ballerup", lat: 55.7311, lng: 12.3611 },
+        { navn: "Kenneths Bageri", adresse: "Hedeparken 13A, Ballerup", lat: 55.7185, lng: 12.3576 },
+
+        // Hillerød
+        { navn: "Bisgaard Bageri", adresse: "Helsingørsgade 10, Hillerød", lat: 55.9302, lng: 12.3046 },
+        { navn: "Skansebageri", adresse: "Skansevej 27, Hillerød", lat: 55.9335, lng: 12.3189 },
+
+        // Helsingør
+        { navn: "Bagt", adresse: "Stengade 8, Helsingør", lat: 56.0325, lng: 12.6087 },
+        { navn: "Næsby The Sweet Bakery", adresse: "Esrumvej 68C, Helsingør", lat: 56.0406, lng: 12.5900 },
+        { navn: "Brødsnedkeren", adresse: "Nørre Torv 20, Espergærde", lat: 55.9951, lng: 12.5456 },
+
+        // Roskilde
+        { navn: "Bakkegårdens Bageri", adresse: "Køgevej 39, Roskilde", lat: 55.6321, lng: 12.0903 },
+        { navn: "Svalegårdens Bageri", adresse: "Vindingevej 36, Roskilde", lat: 55.6367, lng: 12.1019 },
+        { navn: "Vikingebageren", adresse: "Sankt Clara Vej 12, Roskilde", lat: 55.6472, lng: 12.0790 },
+
+        // Køge
+        { navn: "Lyngens Bageri", adresse: "Københavnsvej 135, Køge", lat: 55.4854, lng: 12.1876 },
+        { navn: "Nicolai's Bageri", adresse: "Nørre Blvd. 68, Køge", lat: 55.4647, lng: 12.1830 },
+        { navn: "Hammerhus Bageri", adresse: "Vordingborgvej 115, Køge", lat: 55.4155, lng: 12.1399 },
+
+        // Holbæk
+        { navn: "Svinninge Bageri", adresse: "Stenhusvej 70, Holbæk", lat: 55.7026, lng: 11.6696 },
+        { navn: "Lagkagehuset", adresse: "Ahlgade 53, Holbæk", lat: 55.7174, lng: 11.7143 },
+
+        // Kalundborg
+        { navn: "Meny (bageri)", adresse: "Nørre Allé 133, Kalundborg", lat: 55.6819, lng: 11.1153 },
+
+        // Ringsted
+        { navn: "Munkegårdens Bageri", adresse: "Sjællandsgade 14, Ringsted", lat: 55.4408, lng: 11.7884 },
+        { navn: "KonditorBager", adresse: "Søndervang 1, Ringsted", lat: 55.4349, lng: 11.7908 },
+
+        // Slagelse
+        { navn: "Sejers Konditori", adresse: "Priorgade 1B, Slagelse", lat: 55.3998, lng: 11.3557 },
+        { navn: "Hellig Anders Konditori", adresse: "Valbyvej 11, Slagelse", lat: 55.4093, lng: 11.3519 },
+
+        // Næstved
+        { navn: "Kringlebageren", adresse: "Åderupvej 44A, Næstved", lat: 55.2158, lng: 11.7469 },
+        { navn: "Bager Sct. Jørgens Park", adresse: "Sct. Jørgens Park 84, Næstved", lat: 55.2166, lng: 11.7555 },
+
+        // Vordingborg
+        { navn: "KonditorBager", adresse: "Prins Jørgens Allé 2, Vordingborg", lat: 55.0109, lng: 11.9125 },
+        { navn: "Othello", adresse: "Voldgade 16, Vordingborg", lat: 55.0097, lng: 11.9085 }
+    ];
+
+    steder.forEach(sted => {
+        L.marker([sted.lat, sted.lng])
+            .addTo(kort)
+            .bindPopup(`<b>${sted.navn}</b><br>${sted.adresse}`);
+    });
+</script>
+</body>
+</html>
