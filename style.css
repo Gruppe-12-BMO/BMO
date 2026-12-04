@@ -1,4 +1,10 @@
-/* Logo og menuknap på samme linje */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #2b1c15;
+}
+
+/* Navigation på mobil */
 .bmo-nav {
     display: flex;
     justify-content: space-between;
@@ -8,22 +14,14 @@
     background-color: #fbf5e8;
 }
 
-.bmo-nav a {
-    color: #2b1c15;
-    text-decoration: none;
-}
-
 .bmo-logo img {
     display: block;
-    width: 70px;
+    width: 55px;
     height: auto;
 }
-
-/* Menuknap */
 .bmo-menu {
-    position: relative;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
 }
-
 .bmo-menu summary {
     padding: 12px 16px;
     background-color: #ff642f;
@@ -40,9 +38,9 @@
 .bmo-menu ul {
     position: absolute;
     top: 100%;
+    left: 0;
     right: 0;
     z-index: 10;
-    width: 220px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -52,7 +50,9 @@
 
 .bmo-menu a {
     display: block;
-    padding: 12px;
+    padding: 14px 16px;
+    color: #2b1c15;
+    text-decoration: none;
 }
 
 .bmo-menu a:hover,
@@ -60,19 +60,62 @@
     background-color: #ffe1c9;
 }
 
-/* Mobil */
-@media (max-width: 600px) {
-    .bmo-logo img {
-        width: 55px;
+/* Sidens indhold */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, serif;
+    line-height: 1.2;
+}
+
+main p {
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* Footer på mobil */
+.bmo-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #fbf5e8;
+    border-top: 1px solid #ded0ba;
+}
+
+.instagram-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #a93616;
+}
+
+/* Større skærme */
+@media (min-width: 600px) {
+    .bmo-nav .bmo-logo img {
+        width: 70px;
     }
 
     .bmo-menu {
-        position: static;
+        position: relative;
     }
 
     .bmo-menu ul {
-        left: 0;
-        right: 0;
-        width: auto;
+        left: auto;
+        width: 220px;
+    }
+
+    .bmo-footer {
+        flex-direction: row;
+        justify-content: space-between;
     }
 }
