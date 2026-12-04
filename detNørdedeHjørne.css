@@ -1,0 +1,41 @@
+.score-beregner {
+    padding: 16px;
+    background-color: #fbf5e8;
+    border-radius: 12px;
+}
+
+#score-form {
+    display: grid;
+    gap: 12px;
+}
+
+#score-form label {
+    display: grid;
+    gap: 4px;
+}
+
+#score-form select,
+#score-form button {
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid #ded0ba;
+    border-radius: 6px;
+    font: inherit;
+    color: #2b1c15;
+}
+
+#score-form button {
+    background-color: #ff642f;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (min-width: 600px) {
+    #score-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #score-form button {
+        grid-column: 1 / -1;
+    }
+}
