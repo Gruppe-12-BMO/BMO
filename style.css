@@ -34,7 +34,7 @@ body {
     display: none;
 }
 
-/* Dropdown i hele navigationens bredde på mobil */
+/* Dropdown */
 .bmo-menu ul {
     position: absolute;
     top: 100%;
