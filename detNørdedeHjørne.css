@@ -4,6 +4,35 @@
     border-radius: 12px;
 }
 
+.score-formler {
+    display: grid;
+    gap: 12px;
+}
+
+.score-formel {
+    padding: 16px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.score-formel h2 {
+    margin-top: 0;
+    color: #ff642f;
+}
+
+.formel {
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.score-eksempel {
+    padding-left: 20px;
+}
+
+.score-eksempel li {
+    margin-bottom: 8px;
+}
+
 #score-form {
     display: grid;
     gap: 12px;
@@ -24,13 +53,27 @@
     color: #2b1c15;
 }
 
+#score-form select {
+    background-color: white;
+}
+
 #score-form button {
     background-color: #ff642f;
     font-weight: bold;
     cursor: pointer;
 }
 
+.score-resultater {
+    font-weight: bold;
+}
+
+
 @media (min-width: 600px) {
+    .score-beregner {
+        padding: 24px;
+    }
+
+    .score-formler,
     #score-form {
         grid-template-columns: 1fr 1fr;
     }
