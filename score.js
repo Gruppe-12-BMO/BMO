@@ -1,4 +1,4 @@
-const form = document.querySelector("#score-form");
+const scoreForm = document.querySelector("#score-form");
 
 const bolleFelt = document.querySelector("#score-bolle");
 const ostFelt = document.querySelector("#score-ost");
@@ -9,7 +9,7 @@ const kaffeFelt = document.querySelector("#score-kaffe");
 const bmoResultat = document.querySelector("#bmo-resultat");
 const kitResultat = document.querySelector("#kit-resultat");
 
-// Tilføj karaktererne 1 til 6, og vælg Harts karakter fra start.
+
 function fyldDropdown(felt, startKarakter) {
     for (let karakter = 1; karakter <= 6; karakter++) {
         const valg = document.createElement("option");
@@ -21,16 +21,17 @@ function fyldDropdown(felt, startKarakter) {
     felt.value = startKarakter;
 }
 
+
 fyldDropdown(bolleFelt, 2);
 fyldDropdown(ostFelt, 5);
 fyldDropdown(smoerFelt, 4);
 fyldDropdown(soedtFelt, 6);
 fyldDropdown(kaffeFelt, 2);
 
-form.addEventListener("submit", function (event) {
+scoreForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    // Dropdowns giver tekst. Number gør værdierne til tal.
+
     const bolle = Number(bolleFelt.value);
     const ost = Number(ostFelt.value);
     const smoer = Number(smoerFelt.value);
@@ -49,9 +50,10 @@ form.addEventListener("submit", function (event) {
     const kitScore = (3 * bolle + 2 * ost + 2 * soedt + smoer + kaffe) / 9 -
         kitForskel / 18;
 
-    bmoResultat.textContent = "Din BMO-score: " +
-        bmoScore.toFixed(1).replace(".", ",");
 
-    kitResultat.textContent = "Din KIT-score: " +
-        kitScore.toFixed(1).replace(".", ",");
+    const bmoTekst = bmoScore.toFixed(1).replace(".", ",");
+    const kitTekst = kitScore.toFixed(1).replace(".", ",");
+
+    bmoResultat.textContent = "BMO-score: Din " + bmoTekst + " · Hart 3,1";
+    kitResultat.textContent = "KIT-score: Din " + kitTekst + " · Hart 3,6";
 });

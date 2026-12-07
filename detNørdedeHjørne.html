@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Bolle med Ost - Det nørdede hjørne</title>
+    <title>Det nørdede hjørne</title>
 
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="detNørdedeHjørne.css">
+    <script src="score.js" defer></script>
 </head>
 <body>
 
@@ -22,9 +23,9 @@
             <summary>☰ Menu</summary>
 
             <ul>
-                <li><a>Bollemap</a></li>
+                <li><a>x</a></li>
                 <li><a>Bollebasen</a></li>
-                <li><a>Det nørdede hjørne</a></li>
+                <li><a href="detNørdedeHjørne.html" aria-current="page">Det nørdede hjørne</a></li>
             </ul>
         </details>
     </nav>
@@ -32,70 +33,139 @@
 
 <main>
     <section class="score-beregner">
-             <h2>Sådan beregner vi scoren</h2>
+        <h1>Sådan beregner vi scoren</h1>
 
         <p>
-            Velkommen til det nørdede hjørne. Her kan du få et indblik i hvordan vores ratings fungere.
-        For at vores oplevelser og besøg hos Københavns og resten af verdens cafeer og bagerier, bliver
-        bedømt, efter helt lige vilkår, har vi oprettet en formel.
+            En bolle, en skive ost og lidt smør. Det burde kunne klares
+            uden et regneark. Alligevel sidder vi nu og diskuterer,
+            hvor meget smør skal vægte i et vægtet gennemsnit.
         </p>
-    <p>
-        <strong>Hart på Frederiksberg</strong><br>
-        BMO-score= 3,1 Kit-score= 3,6
-    </p>
-    <p>
-        Prøv selv at ændre i karaktererne, og se hvordan scoren ender ud
-    </p>
-<form id="score-form">
-    <label>
-        Bolle
-        <select id="score-bolle"></select>
-    </label>
-    <label>
-        Ost
-        <select id="score-ost"></select>
-    </label>
-    <label>
-        Smør
-        <select id="score-smoer"></select>
-    </label>
-    <label>
-        Sødt
-        <select id="score-soedt"></select>
-    </label>
-    <label>
-        Kaffe
-        <select id="score-kaffe"></select>
-    </label>
-    <button type="submit">Beregn score</button>
-</form>
-        <div role="status">
+
+        <div class="score-formler">
+            <article class="score-formel">
+                <h2>BMO-score</h2>
+
+                <p class="formel">
+                    (3 × bolle + 2 × ost + smør) / 6<br>
+                    − (højeste − laveste) / 12
+                </p>
+
+                <p>
+                    Bollen får tre stemmer, osten får to, og smørret får én.
+                    Det lyder hårdt over for smørret. På den anden side er der
+                    aldrig blevet sagt: "Skal vi tage hen og få et stykke smør?"
+                </p>
+            </article>
+
+            <article class="score-formel">
+                <h2>KIT-score</h2>
+
+                <p class="formel">
+                    (3 × bolle + 2 × ost + 2 × sødt + smør + kaffe) / 9<br>
+                    − (højeste − laveste) / 18
+                </p>
+
+                <p>
+                    Her er kaffen og det søde også med. Det er scoren
+                    den morgen, du skulle have en BMO og
+                    på en eller anden måde endte med tre ting på bakken.
+                </p>
+            </article>
+        </div>
+
+        <p>
+            Til sidst trækker vi lidt fra, hvis karaktererne ligger langt
+            fra hinanden. I BMO-scoren ser vi på bolle, ost og smør.
+            I KIT-scoren ser vi på alle fem karakterer. Begge scorer
+            afrundes til én decimal.
+        </p>
+
+        <h2>Hart, Frederiksberg · 3,1/6</h2>
+
+        <p>Bolle 2/6 · Ost 5/6 · Smør 4/6 · Sødt 6/6 · Kaffe 2/6</p>
+
+        <p>
+            Osten får 5, og det søde får 6. På papiret ligner det en
+            morgen, man gerne vil have. Så kommer bollen ind med et 2-tal.
+            Og den tæller tre gange. Det er her, regnearket bliver lidt
+            ubehageligt.
+        </p>
+
+        <ul class="score-eksempel">
+            <li>
+                <strong>BMO:</strong>
+                (3 × 2 + 2 × 5 + 4) / 6 − (5 − 2) / 12
+                ≈ <strong>3,1</strong>
+            </li>
+            <li>
+                <strong>KIT:</strong>
+                (3 × 2 + 2 × 5 + 2 × 6 + 4 + 2) / 9 − (6 − 2) / 18
+                ≈ <strong>3,6</strong>
+            </li>
+        </ul>
+
+        <p><small>Kilde: BMO_data.csv</small></p>
+
+        <h2>Hvor meget ville du give bollen?</h2>
+
+        <p>
+            Synes du, vi var for hårde ved Hart? Prøv at give bollen et 3-tal,
+            og se, hvor meget ét point flytter. Du kan også bedømme hele kittet selv.
+        </p>
+
+        <form id="score-form">
+            <label for="score-bolle">
+                Bolle
+                <select id="score-bolle"></select>
+            </label>
+
+            <label for="score-ost">
+                Ost
+                <select id="score-ost"></select>
+            </label>
+
+            <label for="score-smoer">
+                Smør
+                <select id="score-smoer"></select>
+            </label>
+
+            <label for="score-soedt">
+                Sødt
+                <select id="score-soedt"></select>
+            </label>
+
+            <label for="score-kaffe">
+                Kaffe
+                <select id="score-kaffe"></select>
+            </label>
+
+            <button type="submit">Beregn min score</button>
+        </form>
+
+        <div class="score-resultater" role="status">
             <p id="bmo-resultat"></p>
             <p id="kit-resultat"></p>
         </div>
     </section>
 </main>
 
-
 <footer class="bmo-footer">
-    <footer class="bmo-footer">
-        <a class="bmo-logo" href="index.html">
-            <img src="images/logo_2.png" alt="Bolle med Ost – Forside">
-        </a>
+    <a class="bmo-logo" href="index.html">
+        <img src="images/logo_2.png" alt="Bolle med Ost – Forside">
+    </a>
 
-        <a class="instagram-link"
-           href="https://www.instagram.com/bolle.med.ost/"
-           aria-label="Bolle med Ost på Instagram">
-            <svg width="24" height="24" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="2"
-                 aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-        </a>
-    </footer>
+    <a class="instagram-link"
+       href="https://www.instagram.com/bolle.med.ost/"
+       aria-label="Bolle med Ost på Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+    </a>
 </footer>
-<script src="score.js" defer></script>
+
 </body>
 </html>
