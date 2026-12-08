@@ -99,10 +99,64 @@ main p {
     color: #a93616;
 }
 
+.bmo-map-section h2 {
+    margin-bottom: 4px;
+}
+
+.bmo-map-section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background-color: #ff642f;
+}
+
+main .bmo-map-intro {
+    margin: 8px 0 16px;
+    color: #6b5648;
+}
+
 .bmo-map {
+    display: block;
     width: 100%;
-    height: 480px;
-    border: 0;
+    height: clamp(360px, 65vh, 600px);
+    border: 1px solid #ded0ba;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(43, 28, 21, 0.12);
+    background-color: #fbf5e8;
+}
+
+.bmo-map-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 16px;
+    margin-top: 8px;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    font-size: 0.9rem;
+    color: #6b5648;
+}
+
+main .bmo-map-caption p {
+    margin: 0;
+    font-size: inherit;
+}
+
+.bmo-map-caption a {
+    color: #a93616;
+}
+
+.bmo-map-fullscreen {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.bmo-map-fullscreen:hover,
+.bmo-map-fullscreen:focus-visible {
+    text-decoration: underline;
 }
 
 /* Større skærme */
