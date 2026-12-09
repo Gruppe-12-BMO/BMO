@@ -1,0 +1,70 @@
+.bollebase-filtre,
+.bollebase-liste {
+    display: grid;
+    gap: 12px;
+}
+
+.bollebase-filtre label {
+    display: grid;
+    gap: 6px;
+    font-weight: bold;
+}
+
+.bollebase-filtre input,
+.bollebase-filtre select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid #ded0ba;
+    border-radius: 6px;
+    background-color: white;
+    color: #2b1c15;
+    font: inherit;
+}
+
+.bollebase-liste {
+    padding: 0;
+    list-style: none;
+    align-items: start;
+}
+
+.bollebase-kort {
+    padding: 16px;
+    background-color: #fbf5e8;
+    border: 1px solid #ded0ba;
+    border-radius: 8px;
+}
+
+.kort-navn {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.kort-score {
+    color: #ff642f;
+    font-weight: bold;
+}
+
+.bollebase-kort summary {
+    padding: 12px 0;
+    cursor: pointer;
+}
+
+.kort-link {
+    color: #ff642f;
+}
+
+
+@media (min-width: 600px) {
+    .bollebase-filtre,
+    .bollebase-liste {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 900px) {
+    .bollebase-liste {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
