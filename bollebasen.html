@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bollebasen</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bollebasen.css">
+    <script src="bollebasen.js" defer></script>
+</head>
+<body>
+<header>
+    <nav class="bmo-nav" aria-label="Hovedmenu">
+        <a class="bmo-logo" href="index.html">
+            <img src="images/logo_2.png" alt="Bolle med Ost – Forside">
+        </a>
+
+        <details class="bmo-menu">
+            <summary>☰ Menu</summary>
+
+            <ul>
+                <li><a>x</a></li>
+                <li><a href="bollebasen.html">Bollebasen</a></li>
+                <li><a href="detNørdedeHjørne.html" aria-current="page">Det nørdede hjørne</a></li>
+            </ul>
+        </details>
+    </nav>
+</header>
+<main>
+    <main>
+        <h1>Bollebasen</h1>
+        <p>Søg efter et bageri, en by eller en bydel.</p>
+
+        <div class="bollebase-filtre">
+            <label for="bollebase-soeg">
+                Søg
+                <input id="bollebase-soeg" type="search" placeholder="Fx Juno eller Østerbro">
+            </label>
+
+            <label for="bollebase-sortering">
+                Sortér efter
+                <select id="bollebase-sortering">
+                    <option value="bmo">Højeste BMO-score</option>
+                    <option value="kit">Højeste KIT-score</option>
+                    <option value="navn">Bageri fra A til Å</option>
+                </select>
+            </label>
+        </div>
+
+        <p id="bollebase-status" role="status">Indlæser anmeldelser…</p>
+        <ul id="bollebase-liste" class="bollebase-liste"></ul>
+    </main>
+
+    <template id="bollebase-kort">
+        <li class="bollebase-kort">
+            <h2 class="kort-navn"></h2>
+            <p class="kort-by"></p>
+            <p class="kort-score"></p>
+
+            <details>
+                <summary>Vis detaljer</summary>
+                <p class="kort-karakterer"></p>
+                <p class="kort-ost"></p>
+                <p class="kort-priser"></p>
+                <p class="kort-dato"></p>
+                <a class="kort-link">Læs anmeldelsen på Instagram</a>
+            </details>
+        </li>
+    </template>
+</main>
+<footer class="bmo-footer">
+    <a class="bmo-logo" href="index.html">
+        <img src="images/logo_2.png" alt="Bolle med Ost – Forside">
+    </a>
+
+    <a class="instagram-link"
+       href="https://www.instagram.com/bolle.med.ost/"
+       aria-label="Bolle med Ost på Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+    </a>
+</footer>
+
+</body>
