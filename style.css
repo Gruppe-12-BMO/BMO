@@ -164,6 +164,24 @@ main .bmo-map-caption p {
     text-decoration: underline;
 }
 
+.bmo-map {
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.leaflet-popup-content {
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+    color: #2b1c15;
+}
+
+.leaflet-popup-content p {
+    margin: 4px 0;
+}
+
+.leaflet-popup-content a {
+    color: #a93616;
+}
+
 /* Større skærme */
 @media (min-width: 600px) {
     .bmo-nav .bmo-logo img {
