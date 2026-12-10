@@ -40,6 +40,8 @@ app.get("/api/anmeldelser", async function (req, res) {
                 Pris_kit AS prisKit,
                 \`Besøgt den\` AS dato,
                 Link AS link,
+                Lat AS lat,
+                Lng AS lng,
 
                 ROUND(
                         (3 * Bolle_rating + 2 * Ost_rating + Smor_rating) / 6.0
