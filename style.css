@@ -19,13 +19,19 @@ body {
     width: 55px;
     height: auto;
 }
+
 .bmo-menu {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 100;
     font-family: "Trebuchet MS", Verdana, sans-serif;
 }
 .bmo-menu summary {
     padding: 12px 16px;
     background-color: #ff642f;
     border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     list-style: none;
     cursor: pointer;
 }
@@ -38,9 +44,8 @@ body {
 .bmo-menu ul {
     position: absolute;
     top: 100%;
-    left: 0;
     right: 0;
-    z-index: 10;
+    width: min(220px, calc(100vw - 32px));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -163,15 +168,6 @@ main .bmo-map-caption p {
 @media (min-width: 600px) {
     .bmo-nav .bmo-logo img {
         width: 70px;
-    }
-
-    .bmo-menu {
-        position: relative;
-    }
-
-    .bmo-menu ul {
-        left: auto;
-        width: 220px;
     }
 
     .bmo-footer {
