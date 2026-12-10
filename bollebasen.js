@@ -88,7 +88,7 @@ function visAnmeldelser() {
 
 async function hentAnmeldelser() {
     try {
-        const svar = await fetch("http://127.0.0.1:3000/api/anmeldelser");
+        const svar = await fetch("bmoData.json");
 
         if (!svar.ok) {
             throw new Error("Anmeldelserne kunne ikke hentes");
