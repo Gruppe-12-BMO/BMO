@@ -5,6 +5,7 @@ const statusTekst = document.querySelector("#bollebase-status");
 const skabelon = document.querySelector("#bollebase-kort");
 
 let anmeldelser = [];
+const valgtSted = new URLSearchParams(location.search).get("sted");
 
 function visTal(tal) {
     if (tal === null) {
@@ -23,7 +24,6 @@ function visPris(pris) {
 }
 
 function visKort(anmeldelse) {
-    // Kopiér skabelonen fra HTML og udfyld den med én anmeldelse.
     const kort = skabelon.content.cloneNode(true);
 
     kort.querySelector(".kort-navn").textContent = anmeldelse.navn;
@@ -50,6 +50,10 @@ function visKort(anmeldelse) {
         "Besøgt: " + anmeldelse.dato;
 
     kort.querySelector(".kort-link").href = anmeldelse.link;
+
+    if (valgtSted !== null) {
+        kort.querySelector("details").open = true;
+    }
 
     liste.appendChild(kort);
 }
@@ -87,14 +91,40 @@ function visAnmeldelser() {
 }
 
 async function hentAnmeldelser() {
+    let url = "bmoData.json";
+
+    if (valgtSted !== null) {
+        const soegeparametre = new URLSearchParams({ sted: valgtSted });
+        url = "/api/anmeldelser?" + soegeparametre;
+
+        soegefelt.closest(".bollebase-filtre").style.display = "none";
+
+        const tilbageLink = document.createElement("a");
+        tilbageLink.href = "bollebasen.html";
+        tilbageLink.textContent = "Se alle steder i Bollebasen";
+        statusTekst.after(tilbageLink);
+    }
+
     try {
-        const svar = await fetch("bmoData.json");
+        const svar = await fetch(url);
 
         if (!svar.ok) {
-            throw new Error("Anmeldelserne kunne ikke hentes");
+            statusTekst.textContent = "Anmeldelserne kunne ikke indlæses.";
+            return;
         }
 
         anmeldelser = await svar.json();
+
+        if (valgtSted !== null) {
+            if (anmeldelser.length === 0) {
+                statusTekst.textContent = "Anmeldelsen kunne ikke findes.";
+                return;
+            }
+
+            statusTekst.textContent = "";
+            visKort(anmeldelser[0]);
+            return;
+        }
 
         soegefelt.addEventListener("input", visAnmeldelser);
         sortering.addEventListener("change", visAnmeldelser);
