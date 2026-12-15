@@ -1,7 +1,52 @@
+.score-side {
+    background-color: #fffaf3;
+}
+
+.score-indhold {
+    max-width: 1040px;
+    padding-bottom: 32px;
+}
+
+.score-top {
+    display: grid;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #ff642f;
+}
+
+.score-intro {
+    padding: 24px;
+}
+
+.score-intro h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1;
+}
+
+.score-intro p {
+    max-width: 43ch;
+    margin: 0;
+}
+
+.score-top img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: center 64%;
+}
+
+.score-forklaring,
+.score-hart,
 .score-beregner {
-    padding: 16px;
-    background-color: #fbf5e8;
-    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.score-forklaring > h2,
+.score-hart h2,
+.score-beregner h2 {
+    margin-top: 0;
 }
 
 .score-formler {
@@ -9,28 +54,50 @@
     gap: 12px;
 }
 
-.score-formel {
+.score-formel,
+.score-hart,
+.score-beregner {
     padding: 16px;
-    background-color: white;
+    border: 1px solid #e8d9c6;
+    border-radius: 14px;
+    background-color: #fffdfa;
+}
+
+.score-formel {
+    border-top: 3px solid #ff642f;
+    box-shadow: 0 3px 8px rgba(43, 28, 21, 0.07);
+}
+
+.score-formel h3 {
+    margin: 0;
+    color: #7a2a12;
+}
+
+.score-formel p:last-child,
+.score-hart p:last-child {
+    margin-bottom: 0;
+}
+
+.score-formel .formel {
+    padding: 10px 12px;
     border-radius: 8px;
-}
-
-.score-formel h2 {
-    margin-top: 0;
-    color: #ff642f;
-}
-
-.formel {
+    background-color: #ffe2d1;
+    color: #7a2a12;
     font-weight: bold;
-    line-height: 1.6;
+}
+
+.score-hart,
+.score-beregner {
+    background-color: #f7eedf;
 }
 
 .score-eksempel {
     padding-left: 20px;
+    line-height: 1.6;
 }
 
-.score-eksempel li {
-    margin-bottom: 8px;
+.score-eksempel li + li {
+    margin-top: 8px;
 }
 
 #score-form {
@@ -40,42 +107,76 @@
 
 #score-form label {
     display: grid;
-    gap: 4px;
+    gap: 6px;
+    font-weight: bold;
 }
 
 #score-form select,
 #score-form button {
+    box-sizing: border-box;
+    width: 100%;
     min-height: 44px;
-    padding: 8px;
-    border: 1px solid #ded0ba;
-    border-radius: 6px;
-    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid #ab927a;
+    border-radius: 8px;
     color: #2b1c15;
+    font: inherit;
 }
 
 #score-form select {
-    background-color: white;
+    background-color: #fffdfa;
 }
 
 #score-form button {
+    border-color: #a93616;
     background-color: #ff642f;
     font-weight: bold;
     cursor: pointer;
 }
 
-.score-resultater {
+.score-resultater p:not(:empty) {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #ffe2d1;
+    color: #7a2a12;
     font-weight: bold;
 }
 
+.score-resultater p:empty {
+    margin: 0;
+}
+
+.score-indhold :focus-visible {
+    outline: 2px solid #903316;
+    outline-offset: 3px;
+}
 
 @media (min-width: 600px) {
-    .score-beregner {
-        padding: 24px;
-    }
-
+    .score-top,
     .score-formler,
     #score-form {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .score-intro {
+        align-self: center;
+        padding: 32px;
+    }
+
+    .score-billede {
+        position: relative;
+        min-height: 250px;
+    }
+
+    .score-billede img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+    }
+
+    .score-hart,
+    .score-beregner {
+        padding: 24px;
     }
 
     #score-form button {

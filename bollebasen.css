@@ -1,7 +1,58 @@
+.bollebase-side {
+    background-color: #fffaf3;
+}
+
+.bollebase-indhold {
+    max-width: 1040px;
+    padding-bottom: 32px;
+}
+
+.bollebase-top {
+    display: grid;
+    overflow: hidden;
+    margin-bottom: 16px;
+    border-radius: 20px;
+    background-color: #ff642f;
+}
+
+.bollebase-intro {
+    padding: 24px;
+}
+
+.bollebase-intro h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1;
+}
+
+.bollebase-intro p {
+    max-width: 32ch;
+    margin: 0;
+}
+
+.bollebase-top img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    object-position: center 64%;
+}
+
 .bollebase-filtre,
 .bollebase-liste {
     display: grid;
     gap: 12px;
+}
+
+.bollebase-filtre {
+    padding: 14px;
+    border: 1px solid #e8d9c6;
+    border-radius: 14px;
+    background-color: #f7eedf;
+}
+
+.bollebase-filtre[hidden] {
+    display: none;
 }
 
 .bollebase-filtre label {
@@ -16,46 +67,99 @@
     width: 100%;
     min-height: 44px;
     padding: 8px;
-    border: 1px solid #ded0ba;
-    border-radius: 6px;
-    background-color: white;
+    border: 1px solid #ab927a;
+    border-radius: 8px;
+    background-color: #fffdfa;
     color: #2b1c15;
     font: inherit;
 }
 
+#bollebase-status {
+    margin: 16px 0 8px;
+    color: #6b5141;
+    font-size: 0.9rem;
+}
+
 .bollebase-liste {
+    margin: 0;
     padding: 0;
     list-style: none;
     align-items: start;
 }
 
 .bollebase-kort {
+    min-width: 0;
     padding: 16px;
-    background-color: #fbf5e8;
-    border: 1px solid #ded0ba;
-    border-radius: 8px;
+    overflow-wrap: anywhere;
+    border: 1px solid #e8d9c6;
+    border-top: 3px solid #ff642f;
+    border-radius: 14px;
+    background-color: #fffdfa;
+    box-shadow: 0 3px 8px rgba(43, 28, 21, 0.07);
+}
+
+.kort-top {
+    display: grid;
+    gap: 4px;
 }
 
 .kort-navn {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.3rem;
 }
 
-.kort-score {
-    color: #ff642f;
+.kort-top .kort-by {
+    margin: 0;
+    color: #6b5141;
+    font-size: 0.9rem;
+}
+
+.kort-top .kort-score {
+    justify-self: start;
+    margin: 6px 0 0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: #ffe2d1;
+    color: #7a2a12;
+    font-size: 0.85rem;
     font-weight: bold;
 }
 
+.bollebase-kort details {
+    margin-top: 12px;
+    border-top: 1px solid #eee0ce;
+}
+
 .bollebase-kort summary {
-    padding: 12px 0;
+    padding: 10px 0 0;
+    color: #7a2a12;
+    font-weight: bold;
     cursor: pointer;
 }
 
 .kort-link {
-    color: #ff642f;
+    color: #7a2a12;
+}
+
+.bollebase-indhold :focus-visible {
+    outline: 2px solid #903316;
+    outline-offset: 3px;
 }
 
 @media (min-width: 600px) {
+    .bollebase-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bollebase-intro {
+        align-self: center;
+        padding: 32px;
+    }
+
+    .bollebase-top img {
+        height: 250px;
+    }
+
     .bollebase-filtre,
     .bollebase-liste {
         grid-template-columns: 1fr 1fr;
