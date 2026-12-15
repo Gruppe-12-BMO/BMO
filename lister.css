@@ -1,0 +1,144 @@
+.bmo-lister {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.bmo-lister h1 {
+    margin-bottom: 0;
+}
+
+.liste-opret,
+.liste-kort {
+    padding: 16px;
+    background-color: #fbf5e8;
+    border: 1px solid #ded0ba;
+    border-radius: 12px;
+}
+
+.liste-opret summary,
+.liste-tilfoej summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.liste-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.liste-form > label,
+.liste-form fieldset > label {
+    display: grid;
+    gap: 6px;
+}
+
+.liste-form input:not([type="checkbox"]),
+.liste-form textarea,
+.liste-form select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid #9a7f69;
+    border-radius: 6px;
+    background-color: white;
+    color: inherit;
+    font: inherit;
+}
+
+.liste-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #ded0ba;
+    border-radius: 6px;
+}
+
+.liste-stedvalg {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.liste-stedvalg label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+}
+
+.liste-stedvalg label[hidden] {
+    display: none;
+}
+
+.liste-formstatus,
+.liste-tilfoejstatus {
+    margin: 0;
+}
+
+.liste-formstatus:empty,
+.liste-tilfoejstatus:empty {
+    display: none;
+}
+
+.liste-oversigt {
+    display: grid;
+    gap: 12px;
+}
+
+.liste-kort {
+    overflow-wrap: anywhere;
+}
+
+.liste-titel {
+    margin: 0;
+}
+
+.liste-beskrivelse {
+    white-space: pre-wrap;
+}
+
+.liste-kortsteder {
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.liste-kortsteder a {
+    color: #903316;
+}
+
+.liste-stemmer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.bmo-lister button {
+    justify-self: start;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid #a93616;
+    border-radius: 6px;
+    background-color: #ff642f;
+    color: #2b1c15;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bmo-lister button:disabled {
+    border-color: #ded0ba;
+    background-color: #f0e5d4;
+    cursor: default;
+}
+
+.bmo-lister :focus-visible {
+    outline: 2px solid #903316;
+    outline-offset: 3px;
+}
+
+.liste-tilfoej {
+    margin-top: 12px;
+}
