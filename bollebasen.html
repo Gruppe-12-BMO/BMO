@@ -11,7 +11,8 @@
     <link rel="stylesheet" href="bollebasen.css">
     <script src="bollebasen.js" defer></script>
 </head>
-<body>
+<body class="bollebase-side">
+
 <header>
     <nav class="bmo-nav" aria-label="Hovedmenu">
         <a class="bmo-logo" href="index.html">
@@ -22,43 +23,52 @@
             <summary>☰ Menu</summary>
 
             <ul>
+                <li><a href="bollebasen.html" aria-current="page">Bollebasen</a></li>
+                <li><a href="detNørdedeHjørne.html">Det nørdede hjørne</a></li>
                 <li><a href="lister.html">Kuraterede lister</a></li>
-                <li><a href="bollebasen.html">Bollebasen</a></li>
-                <li><a href="detNørdedeHjørne.html" aria-current="page">Det nørdede hjørne</a></li>
             </ul>
         </details>
     </nav>
 </header>
-<main>
-    <main>
-        <h1>Bollebasen</h1>
-        <p>Søg efter et bageri, en by eller en bydel.</p>
 
-        <div class="bollebase-filtre">
-            <label for="bollebase-soeg">
-                Søg
-                <input id="bollebase-soeg" type="search" placeholder="Fx Juno eller Østerbro">
-            </label>
-
-            <label for="bollebase-sortering">
-                Sortér efter
-                <select id="bollebase-sortering">
-                    <option value="bmo">Højeste BMO-score</option>
-                    <option value="kit">Højeste KIT-score</option>
-                    <option value="navn">Bageri fra A til Å</option>
-                </select>
-            </label>
+<main class="bollebase-indhold">
+    <header class="bollebase-top">
+        <div class="bollebase-intro">
+            <h1>Bollebasen</h1>
+            <p>Find din næste bolle med ost. Søg efter et bageri, en by eller en bydel.</p>
         </div>
 
-        <p id="bollebase-status" role="status">Indlæser anmeldelser…</p>
-        <ul id="bollebase-liste" class="bollebase-liste"></ul>
-    </main>
+        <img src="images/bollebasen.webp"
+             alt="Boller med ost og en kop kaffe på et turkis cafébord"
+             width="922" height="1147">
+    </header>
+
+    <div class="bollebase-filtre">
+        <label for="bollebase-soeg">
+            Søg
+            <input id="bollebase-soeg" type="search" placeholder="Fx Juno eller Østerbro">
+        </label>
+
+        <label for="bollebase-sortering">
+            Sortér efter
+            <select id="bollebase-sortering">
+                <option value="bmo">Højeste BMO-score</option>
+                <option value="kit">Højeste KIT-score</option>
+                <option value="navn">Bageri fra A til Å</option>
+            </select>
+        </label>
+    </div>
+
+    <p id="bollebase-status" role="status">Indlæser anmeldelser…</p>
+    <ul id="bollebase-liste" class="bollebase-liste"></ul>
 
     <template id="bollebase-kort">
         <li class="bollebase-kort">
-            <h2 class="kort-navn"></h2>
-            <p class="kort-by"></p>
-            <p class="kort-score"></p>
+            <div class="kort-top">
+                <h2 class="kort-navn"></h2>
+                <p class="kort-by"></p>
+                <p class="kort-score"></p>
+            </div>
 
             <details>
                 <summary>Vis detaljer</summary>
@@ -71,6 +81,7 @@
         </li>
     </template>
 </main>
+
 <footer class="bmo-footer">
     <a class="bmo-logo" href="index.html">
         <img src="images/logo_2.png" alt="Bolle med Ost – Forside">
@@ -90,3 +101,4 @@
 </footer>
 
 </body>
+</html>
