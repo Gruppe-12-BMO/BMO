@@ -32,6 +32,8 @@ const db = mysql.createPool({
 
 app.use("/api/lister", lavListeRouter(db));
 
+app.use(express.json());
+
 const filer = [
     "index.html",
     "bollebasen.html",
@@ -45,7 +47,13 @@ const filer = [
     "kort.js",
     "score.js",
     "lister.js",
-    "bmoData.json"
+    "bmoData.json",
+    "statistik.html",
+    "statistik.css",
+    "statistik.js",
+    "forslag.html",
+    "forslag.css",
+    "forslag.js"
 ];
 
 app.get("/", function (req, res) {
@@ -123,6 +131,41 @@ app.get("/api/anmeldelser", async function (req, res) {
         res.status(500).json({
             fejl: "Kunne ikke hente anmeldelser fra MySQL."
         });
+    }
+});
+
+app.get("/api/forslag", async function (req, res) {
+    try {
+        const [forslag] = await db.execute(
+            "SELECT navn, omraade, besked FROM bmo_forslag ORDER BY oprettet DESC"
+        );
+
+        res.json(forslag);
+    } catch (fejl) {
+        console.error(fejl);
+        res.status(500).json({ fejl: "Kunne ikke hente forslag." });
+    }
+});
+
+app.post("/api/forslag", async function (req, res) {
+    const navn = req.body.navn;
+    const omraade = req.body.omraade;
+    const besked = req.body.besked;
+
+    if (!navn || !omraade) {
+        return res.status(400).json({ fejl: "Skriv både navn og by." });
+    }
+
+    try {
+        await db.execute(
+            "INSERT INTO bmo_forslag (navn, omraade, besked) VALUES (?, ?, ?)",
+            [navn, omraade, besked]
+        );
+
+        res.status(201).json({ besked: "Tak for dit forslag!" });
+    } catch (fejl) {
+        console.error(fejl);
+        res.status(500).json({ fejl: "Kunne ikke gemme forslaget." });
     }
 });
 
