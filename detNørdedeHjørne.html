@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="detNørdedeHjørne.css">
     <script src="score.js" defer></script>
 </head>
-<body>
+<body class="score-side">
 
 <header>
     <nav class="bmo-nav" aria-label="Hovedmenu">
@@ -21,11 +21,10 @@
 
         <details class="bmo-menu">
             <summary>☰ Menu</summary>
-
             <ul>
-                <li><a href="lister.html">Kuraterede lister</a></li>
                 <li><a href="bollebasen.html">Bollebasen</a></li>
                 <li><a href="detNørdedeHjørne.html" aria-current="page">Det nørdede hjørne</a></li>
+                <li><a href="lister.html">Kuraterede lister</a></li>
                 <li><a href="statistik.html">Statistik</a></li>
                 <li><a href="forslag.html">Nye steder</a></li>
             </ul>
@@ -33,19 +32,30 @@
     </nav>
 </header>
 
-<main>
-    <section class="score-beregner">
-        <h1>Sådan beregner vi scoren</h1>
+<main class="score-indhold">
+    <header class="score-top">
+        <div class="score-intro">
+            <h1>Det nørdede hjørne</h1>
+            <p>
+                En bolle, en skive ost og lidt smør. Det burde kunne klares
+                uden et regneark. Alligevel sidder vi nu og diskuterer,
+                hvor meget smør skal vægte i et vægtet gennemsnit.
+            </p>
+        </div>
 
-        <p>
-            En bolle, en skive ost og lidt smør. Det burde kunne klares
-            uden et regneark. Alligevel sidder vi nu og diskuterer,
-            hvor meget smør skal vægte i et vægtet gennemsnit.
-        </p>
+        <div class="score-billede">
+            <img src="images/bollemedost.png"
+                 alt="BMO og kaffe"
+                 width="922" height="1147">
+        </div>
+    </header>
+
+    <section class="score-forklaring">
+        <h2>Sådan beregner vi scoren</h2>
 
         <div class="score-formler">
             <article class="score-formel">
-                <h2>BMO-score</h2>
+                <h3>BMO-score</h3>
 
                 <p class="formel">
                     (3 × bolle + 2 × ost + smør) / 6<br>
@@ -60,7 +70,7 @@
             </article>
 
             <article class="score-formel">
-                <h2>KIT-score</h2>
+                <h3>KIT-score</h3>
 
                 <p class="formel">
                     (3 × bolle + 2 × ost + 2 × sødt + smør + kaffe) / 9<br>
@@ -81,7 +91,9 @@
             I KIT-scoren ser vi på alle fem karakterer. Begge scorer
             afrundes til én decimal.
         </p>
+    </section>
 
+    <section class="score-hart">
         <h2>Hart, Frederiksberg · 3,1/6</h2>
 
         <p>Bolle 2/6 · Ost 5/6 · Smør 4/6 · Sødt 6/6 · Kaffe 2/6</p>
@@ -107,7 +119,9 @@
         </ul>
 
         <p><small>Kilde: BMO_data.csv</small></p>
+    </section>
 
+    <section class="score-beregner">
         <h2>Hvor meget ville du give bollen?</h2>
 
         <p>
