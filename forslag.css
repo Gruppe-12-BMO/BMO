@@ -1,0 +1,29 @@
+.forslag-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 400px;
+}
+
+.forslag-form input,
+.forslag-form textarea {
+    padding: 8px;
+    border: 1px solid #ded0ba;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.forslag-form button {
+    margin-top: 8px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #ff642f;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.forslag-liste li {
+    margin-bottom: 8px;
+}
