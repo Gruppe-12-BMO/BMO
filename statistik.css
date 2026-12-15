@@ -1,0 +1,30 @@
+.diagram {
+    margin-bottom: 32px;
+    padding: 16px;
+    background-color: #fbf5e8;
+    border: 1px solid #ded0ba;
+    border-radius: 8px;
+}
+
+.raekke {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.raekke-navn {
+    width: 160px;
+    font-size: 0.9rem;
+}
+
+.raekke-bar {
+    height: 20px;
+    background-color: #ff642f;
+    border-radius: 4px;
+}
+
+.raekke-tal {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
