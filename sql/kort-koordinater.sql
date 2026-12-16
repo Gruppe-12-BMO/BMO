@@ -1,3 +1,5 @@
+USE bmo_import;
+
 ALTER TABLE Rating
     ADD COLUMN Lat DECIMAL(9,6),
     ADD COLUMN Lng DECIMAL(9,6);
