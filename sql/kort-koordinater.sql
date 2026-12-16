@@ -82,7 +82,7 @@ UPDATE Rating SET Lat = 55.677422, Lng = 12.581837 WHERE Navn = 'HANS Coffee';
 UPDATE Rating SET Lat = 55.682870, Lng = 12.581134 WHERE Navn = 'Lille Petra';
 UPDATE Rating SET Lat = 55.661040, Lng = 12.632031 WHERE Navn = 'Yellow Bird Coffee';
 UPDATE Rating SET Lat = 55.697231, Lng = 12.555644 WHERE Navn = 'Fatter og Havmanden';
-UPDATE Rating SET Lat = 17.060186, Lng = -96.720661 WHERE Navn = 'Bodaega';
+UPDATE Rating SET Lat = 17.060186, Lng = -96.720661 WHERE Navn = 'Bodæga';
 UPDATE Rating SET Lat = 56.165979, Lng = 10.228646 WHERE Navn = 'MIB';
 UPDATE Rating SET Lat = 55.679065, Lng = 12.567387 WHERE Navn = 'Planet Nusa';
 UPDATE Rating SET Lat = 55.691986, Lng = 12.545100 WHERE Navn = 'The Sixteen Twelve';
