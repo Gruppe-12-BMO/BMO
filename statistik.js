@@ -91,7 +91,7 @@ function visOst(anmeldelser) {
 }
 
 async function hentData() {
-    const svar = await fetch("bmoData.json");
+    const svar = await fetch("/api/anmeldelser");
     const anmeldelser = await svar.json();
 
     visBedst(anmeldelser);
