@@ -91,7 +91,7 @@ function visAnmeldelser() {
 }
 
 async function hentAnmeldelser() {
-    let url = "bmoData.json";
+    let url = "/api/anmeldelser";
 
     if (valgtSted !== null) {
         const soegeparametre = new URLSearchParams({ sted: valgtSted });

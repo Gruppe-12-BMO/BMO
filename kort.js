@@ -52,7 +52,7 @@ function lavPopup(anmeldelse) {
 
 async function hentSteder() {
     try {
-        const svar = await fetch("bmoData.json");
+        const svar = await fetch("/api/anmeldelser");
 
         if (!svar.ok) {
             throw new Error("Anmeldelserne kunne ikke hentes");

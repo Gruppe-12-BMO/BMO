@@ -47,7 +47,6 @@ const filer = [
     "kort.js",
     "score.js",
     "lister.js",
-    "bmoData.json",
     "statistik.html",
     "statistik.css",
     "statistik.js",
